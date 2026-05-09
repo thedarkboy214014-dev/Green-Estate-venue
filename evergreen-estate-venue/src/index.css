@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", sans-serif;
+  
+  --color-brand-green-dark: #0d1b10;
+  --color-brand-green-mid: #1a2e14;
+  --color-brand-green-light: #2d4a22;
+  --color-brand-gold: #c5a059;
+  --color-glass-white: rgba(255, 255, 255, 0.1);
+  --color-glass-border: rgba(255, 255, 255, 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-green-dark text-white/90 font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-glass-white border border-glass-border shadow-2xl;
+  }
+  
+  .glass-nav {
+    @apply backdrop-blur-md bg-white/10 border-b border-white/10;
+  }
+  
+  .mesh-gradient {
+    background: radial-gradient(circle at 20% 30%, var(--color-brand-green-light) 0%, var(--color-brand-green-mid) 30%, var(--color-brand-green-dark) 70%);
+  }
+
+  /* Hover utilities */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-500 hover:scale-[1.03];
+  }
+
+  .hover-brighten {
+    @apply transition-all duration-300 hover:brightness-110 active:scale-95;
+  }
+
+  .hover-letter-spacing {
+    @apply transition-all duration-500 hover:tracking-[0.3em];
+  }
+
+  .btn-hover {
+    @apply transition-all duration-500 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] active:scale-95;
+  }
+}
